@@ -9,6 +9,10 @@ Optional:
     - ipv6_enabled
     - tags
     - wait_for_deployment
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -18,6 +22,11 @@ EOT
     ipv6_enabled        = optional(bool)
     tags                = optional(map(string))
     wait_for_deployment = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
